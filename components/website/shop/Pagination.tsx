@@ -21,6 +21,7 @@ export default function Pagination({
   return (
     <div className="mt-10 flex items-center justify-center gap-2">
       <button
+        onClick={() => handlePageChange(currentPage - 1)}
         className="rounded-lg border px-4 py-2 disabled:opacity-50"
         disabled={currentPage === 1}
       >
@@ -39,6 +40,7 @@ export default function Pagination({
         );
       })}
       <button
+        onClick={() => handlePageChange(currentPage + 1)}
         className="rounded-lg border px-4 py-2 disabled:opacity-50"
         disabled={currentPage === totalPages}
       >
