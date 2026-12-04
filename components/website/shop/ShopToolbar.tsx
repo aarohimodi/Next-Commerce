@@ -23,8 +23,6 @@ export default function ShopToolbar({
     params.set("page", "1");
     const url = `${pathname}?${params.toString()}`;
 
-    console.log("URL:", url);
-
     router.push(url);
   };
   const start = totalProducts === 0 ? 0 : (currentPage - 1) * limit + 1;

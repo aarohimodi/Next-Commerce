@@ -16,7 +16,7 @@ export default function WishlistDrawer() {
   const wishlistItems = useSelector(
     (state: any) => state.wishlist.wishlistItems,
   );
-  console.log(isWishlistOpen);
+
   const handleDelete = async (productId: string) => {
     const response = await wishlistServices.deleteWishlist(productId);
     if (response.success) {

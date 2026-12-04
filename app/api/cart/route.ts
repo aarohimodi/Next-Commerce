@@ -392,6 +392,7 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: "Product Removed Successfully.",
+      items: cart.items,
     });
   } catch (error) {
     return NextResponse.json(

@@ -42,7 +42,12 @@ export default function CartDrawer() {
   useEffect(() => {
     fetchCart();
   }, [isCartOpen]);
-
+  const deleteCart = async (id: string) => {
+    const response = await cartService.deleteCartItem(id);
+    if (response.success) {
+      fetchCart();
+    }
+  };
   const incQuantity = async (productId: string, quantity: number) => {
     const response = await cartService.updateCart(productId, quantity + 1);
     if (response.success) {
@@ -123,7 +128,12 @@ export default function CartDrawer() {
                         <p className="mt-1 text-sm text-gray-600">
                           ₹{item.product.price}
                         </p>
-                        <button className="text-sm text-red-500">Delete</button>
+                        <button
+                          onClick={() => deleteCart(item.product._id)}
+                          className="text-sm text-red-500"
+                        >
+                          Delete
+                        </button>
                       </div>
                       {/* quantity buttons */}
                       <div className="flex items-center rounded-md border">

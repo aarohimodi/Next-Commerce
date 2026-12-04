@@ -1,3 +1,7 @@
+"use client";
+
+import { usePathname, useSearchParams, useRouter } from "next/navigation";
+
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
@@ -6,6 +10,14 @@ export default function Pagination({
   currentPage,
   totalPages,
 }: PaginationProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const path = usePathname();
+  const handlePageChange = (page: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", page.toString());
+    router.push(`${path}?${params.toString()}`);
+  };
   return (
     <div className="mt-10 flex items-center justify-center gap-2">
       <button

@@ -15,7 +15,7 @@ export default function AddToWishlist({ productId }: { productId: string }) {
         const items = response.items;
         if (items) {
           const isProduct = items.some((i: any) => i.product._id === productId);
-          console.log(isProduct);
+
           if (isProduct) {
             setIsWislisted(true);
           } else {
