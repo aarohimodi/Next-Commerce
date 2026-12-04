@@ -30,6 +30,7 @@ export default function Pagination({
         const page = index + 1;
         return (
           <button
+            onClick={() => handlePageChange(page)}
             className={`h-10 w-10 rounded-lg border ${currentPage === page ? "bg-black text-white" : "bg-white hover:bg-gray-100"}`}
             key={page}
           >
